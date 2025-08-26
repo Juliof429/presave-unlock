@@ -1,14 +1,8 @@
-/* Add pulse animation */
-@keyframes pulseBlue {
-  0%   { box-shadow: 0 0 0 0 rgba(59,130,246,0.8); }
-  70%  { box-shadow: 0 0 0 12px rgba(59,130,246,0); }
-  100% { box-shadow: 0 0 0 0 rgba(59,130,246,0); }
-}
+// Final script.js
+console.log("Julio the Juice presave page loaded 🎶");
 
-.btn {
-  animation: pulseBlue 2s infinite;
-}
-
-document.querySelector(".btn").addEventListener("click", () => {
-  console.log("Presave button clicked");
-});
+// Optional: start a subtle pulse a moment after load
+setTimeout(() => {
+  const btn = document.querySelector(".btn");
+  if (btn) btn.style.animation = "pulseBlue 2s infinite";
+}, 1200);
