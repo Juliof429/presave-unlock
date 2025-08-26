@@ -90,7 +90,9 @@ h1 em{
   border-radius:12px;
   transition: transform .06s ease, box-shadow .2s ease;
   border:0;
-  animation: pulseBlue 2s infinite; /* pulsing halo */
+   /* pulsing blue with a delay for stagger */
+  animation: pulseBlue 2s infinite;
+  animation-delay: 1s;  /* start 1 second after “4 FREE” */
 }
 .btn:hover,
 .btn:focus{
@@ -151,3 +153,4 @@ h1 em{
   50%  { text-shadow: 0 0 16px rgba(249,115,22,1); }
   100% { text-shadow: 0 0 6px rgba(249,115,22,0.8); }
 }
+
