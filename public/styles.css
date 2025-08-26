@@ -29,16 +29,14 @@ body{
 
 /* Layout */
 .wrap{max-width:760px;margin:0 auto;padding:28px 18px 48px;}
-
 .card{
-  background:var(--card);               /* translucent blue panel */
-  border: 1px solid #232323;
-  border-radius: 18px;
-  padding: 28px 22px;
-  text-align: center;
+  background:var(--card);
+  border:1px solid #232323;
+  border-radius:18px;
+  padding:28px 22px;
+  text-align:center;
   box-shadow:0 10px 30px #0006, inset 0 1px 0 #ffffff10;
 }
-
 /* Artwork */
 .art{
   width:100%;
@@ -152,3 +150,4 @@ h1 em{
   50%  { text-shadow: 0 0 16px rgba(249,115,22,1); }
   100% { text-shadow: 0 0 6px rgba(249,115,22,0.8); }
 }
+
