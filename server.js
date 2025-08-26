@@ -49,12 +49,18 @@ app.get("/callback", async (req, res) => {
   const tokenData = await tokenRes.json();
   const accessToken = tokenData.access_token;
 
-  await fetch(`https://api.spotify.com/v1/me/tracks?ids=${TRACK_ID}`, {
+ const saveRes = await fetch(
+  `https://api.spotify.com/v1/me/albums?ids=${TRACK_ID}`,
+  {
     method: "PUT",
     headers: { Authorization: "Bearer " + accessToken },
-  });
+  }
+);
+
+console.log("Album save response:", saveRes.status);
 
   res.redirect(SOUNDCLOUD_SECRET_URL);
 });
 
 app.listen(PORT, () => console.log("Server running at http://127.0.0.1:" + PORT));
+
