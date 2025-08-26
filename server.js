@@ -1,4 +1,4 @@
-// server.js
+// server.js — finalized
 import express from "express";
 import fetch from "node-fetch";
 import dotenv from "dotenv";
@@ -11,22 +11,20 @@ const app = express();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// --- Load env vars ---
+// --- Env vars ---
 const {
   SPOTIFY_CLIENT_ID,
   SPOTIFY_CLIENT_SECRET,
-  REDIRECT_URI,            // e.g. http://127.0.0.1:3000/callback  (local)
-                           // or   https://your-app.onrender.com/callback (live)
-  TRACK_ID,                // <-- ALBUM ID in your case
-  SOUNDCLOUD_SECRET_URL,   // your private SoundCloud link
+  REDIRECT_URI,            // e.g. https://your-app.onrender.com/callback  (live) or http://127.0.0.1:3000/callback (local)
+  TRACK_ID,                // ALBUM ID: 6NwRCiDogjLhaTGYmtUpw8
+  SOUNDCLOUD_SECRET_URL,   // your private SoundCloud secret link
   PORT
 } = process.env;
 
 // --- Serve static landing page from /public ---
-// Put your index.html, styles.css, cover.jpg, etc. in a folder named "public" next to server.js
 app.use(express.static(path.join(__dirname, "public")));
 
-// --- OAuth: Send user to Spotify login/consent ---
+// --- Spotify OAuth: send user to login/consent ---
 app.get("/login", (req, res) => {
   const scopes = "user-library-modify";
   const url = new URL("https://accounts.spotify.com/authorize");
@@ -37,13 +35,13 @@ app.get("/login", (req, res) => {
   res.redirect(url.toString());
 });
 
-// --- OAuth callback: exchange code, save ALBUM, redirect to SoundCloud ---
+// --- OAuth callback: exchange code, presave ALBUM, redirect to SoundCloud ---
 app.get("/callback", async (req, res) => {
   const code = req.query.code;
   console.log("Callback hit. Has code?", !!code);
   if (!code) return res.status(400).send("Missing code");
 
-  // 1) Exchange authorization code -> access token
+  // 1) Exchange authorization code for access token
   const tokenRes = await fetch("https://accounts.spotify.com/api/token", {
     method: "POST",
     headers: {
@@ -63,14 +61,13 @@ app.get("/callback", async (req, res) => {
     const txt = await tokenRes.text();
     console.error("Token exchange failed:", txt);
     return res.status(400).send("Token exchange failed: " + txt);
-    }
+  }
 
   const tokenData = await tokenRes.json();
   const accessToken = tokenData.access_token;
   console.log("Access token received?", !!accessToken);
 
-  // 2) Save ALBUM to the user's library
-  // Note: You gave an ALBUM ID, so we call /me/albums (NOT /me/tracks)
+  // 2) PRESAVE the ALBUM to the user's library
   const saveRes = await fetch(
     `https://api.spotify.com/v1/me/albums?ids=${encodeURIComponent(TRACK_ID)}`,
     {
@@ -91,7 +88,7 @@ app.get("/callback", async (req, res) => {
   res.redirect(SOUNDCLOUD_SECRET_URL);
 });
 
-// --- Start server (works local + hosting) ---
+// --- Start server (local & hosting) ---
 const resolvedPort = Number(PORT) || 3000;
 app.listen(resolvedPort, () => {
   console.log("Server running at http://127.0.0.1:" + resolvedPort);
