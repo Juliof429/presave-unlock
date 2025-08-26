@@ -10,24 +10,32 @@
 /* Base layout */
 *{box-sizing:border-box}
 html,body{height:100%}
-body{
-  margin:0;
-  font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
-  color:var(--text);
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  color: #fff;
+  min-height: 100vh;
+
+  /* Blue gradients layered */
   background:
-    radial-gradient(1200px 800px at 80% -10%, #2b2b2b22, transparent 60%),
-    linear-gradient(180deg, #0e0e0e 0%, #000 100%);
-  min-height:100vh;
+    radial-gradient(ellipse at center,
+      rgba(99, 179, 237, 0.6),   /* lighter blue w/ 60% opacity */
+      transparent 60%),
+    linear-gradient(180deg,
+      rgba(59, 130, 246, 0.6) 0%, /* main blue top w/ 60% opacity */
+      rgba(37, 99, 235, 0.6) 100%); /* deeper blue bottom w/ 60% opacity */
+
+  background-color: #3B82F6; /* fallback solid blue */
 }
 
 .wrap{max-width:760px;margin:0 auto;padding:28px 18px 48px;}
-.card{
-  background:var(--card);
-  border:1px solid #232323;
-  border-radius:18px;
-  padding:28px 22px;
-  text-align:center;
-  box-shadow:0 10px 30px #0006, inset 0 1px 0 #ffffff10;
+.card {
+  background: rgba(59, 130, 246, 0.85); /* semi-transparent blue panel */
+  border: 1px solid rgba(255, 255, 255, 0.15); /* subtle white border */
+  border-radius: 18px;
+  padding: 28px 22px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.1);
 }
 
 .art{
@@ -46,20 +54,23 @@ body{
   animation:fadeIn 1.2s ease-out forwards;
 }
 
-h1{font-size:clamp(24px,4vw,34px);line-height:1.15;margin:10px 0 6px;}
-.lead{color:var(--muted);margin:0 auto 18px;max-width:42ch;}
+h1 {
+  font-size: clamp(24px, 4vw, 34px);
+  line-height: 1.15;
+  margin: 10px 0 6px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4); /* soft black shadow */
+}
 
-.btn{
-  display:inline-block;
-  background:var(--btn);
-  color:var(--btnText);
-  text-decoration:none;
-  font-weight:700;
-  padding:14px 18px;
-  border-radius:12px;
-  transition:transform .06s ease, box-shadow .2s ease;
-  box-shadow:0 6px 16px #ffffff22, 0 2px 0 #000 inset;
-  border:0;
+.btn {
+  display: inline-block;
+  background: #3B82F6;   /* Blue button */
+  color: #fff;           /* White text */
+  text-decoration: none;
+  font-weight: 700;
+  padding: 14px 18px;
+  border-radius: 12px;
+  transition: transform .06s ease, box-shadow .2s ease;
+  border: 0;
 }
 .btn:hover,.btn:focus{
   outline:none;
@@ -87,4 +98,5 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.15;margin:10px 0 6px;}
 @keyframes fadeIn{
   from { opacity:0; transform:scale(.95); }
   to   { opacity:1; transform:scale(1); }
+
 }
