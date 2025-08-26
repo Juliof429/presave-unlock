@@ -32,7 +32,7 @@ body{
 
 .card{
   background:var(--card);               /* translucent blue panel */
-  border: 1px solid rgba(#232323);
+  border: 1px solid #232323;
   border-radius: 18px;
   padding: 28px 22px;
   text-align: center;
@@ -153,6 +153,7 @@ h1 em{
   50%  { text-shadow: 0 0 16px rgba(249,115,22,1); }
   100% { text-shadow: 0 0 6px rgba(249,115,22,0.8); }
 }
+
 
 
 
